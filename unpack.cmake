@@ -1,0 +1,8 @@
+file(GLOB packs "${CMAKE_CURRENT_LIST_DIR}/assets/*.zip")
+if(NOT packs OR NOT DEST)
+  message(FATAL_ERROR "Missing asset archives or output directory")
+endif()
+file(MAKE_DIRECTORY "${DEST}")
+foreach(pack IN LISTS packs)
+  file(ARCHIVE_EXTRACT INPUT "${pack}" DESTINATION "${DEST}")
+endforeach()
